@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Khảo sát cảm quan (Likert số 0–5)</title>
+  <style>
+    :root{
+      --primary:#0ea5e9;
+      --border:#e5e7eb;
+      --text:#111827;
+      --muted:#6b7280;
+      --bg:#ffffff;
+      --ring:#93c5fd;
+    }
+    html,body{font-family:system-ui,-apple-system,Segoe UI,Roboto,Inter,Helvetica,Arial,Segoe UI Emoji,Segoe UI Symbol; background:#f8fafc; color:var(--text);}
+    .container{max-width:980px;margin:40px auto;padding:24px;background:var(--bg);border:1px solid var(--border);border-radius:16px;box-shadow:0 10px 24px rgb(0 0 0 / 6%);}    
+    h1{font-size:22px;margin:0 0 6px 0}
+    p.desc{margin:0 0 18px 0;color:var(--muted)}
+
+    table{width:100%;border-collapse:separate;border-spacing:0 10px}
+    thead th{font-weight:600;color:#374151;text-align:center}
+    tbody th{font-weight:500;color:#111827;text-align:left}
+    tbody tr{background:#fff;border-radius:12px;}
+    tbody tr td, tbody tr th{padding:16px 12px;border-top:1px solid var(--border);border-bottom:1px solid var(--border)}
+    tbody tr th{border-left:1px solid var(--border);border-radius:12px 0 0 12px}
+    tbody tr td:last-child{border-right:1px solid var(--border);border-radius:0 12px 12px 0}
+    tfoot td{padding:12px;color:#374151}
+
+    /* Ô tròn nhập số */
+    .score-wrap{display:flex;justify-content:center}
+    .score-input{width:40px;height:40px;border-radius:999px;border:2px solid #d1d5db;background:#fff;text-align:center;font-weight:700;font-size:15px;line-height:38px;caret-color:var(--primary);}
+    .score-input:focus{outline:3px solid var(--ring);border-color:var(--primary)}
+    .score-input::placeholder{color:#cbd5e1}
+    /* Ẩn nút tăng/giảm trên number */
+    input[type=number]::-webkit-inner-spin-button,
+    input[type=number]::-webkit-outer-spin-button{ -webkit-appearance: none; margin: 0; }
+    input[type=number]{ -moz-appearance: textfield; }
+
+    .grid{overflow-x:auto}
+    .hint{font-size:13px;color:var(--muted);margin-top:10px}
+    .bar{display:flex;gap:8px;align-items:center;justify-content:space-between;margin-top:18px}
+    .bar .right{display:flex;gap:8px}
+    button{border:1px solid var(--border);background:#fff;padding:10px 14px;border-radius:10px;cursor:pointer}
+    button:hover{border-color:#cbd5e1}
+    .avg-badge{font-size:12px;background:#eef2ff;color:#3730a3;border:1px solid #c7d2fe;border-radius:999px;padding:6px 10px}
+    .error{color:#b91c1c;font-size:13px}
+  $1
+<body>
+  <div class="container">
+    <h1>7. ĐÁNH GIÁ MẪU B3</h1>
+    <p class="desc">Anh/Chị đánh giá các chỉ tiêu cảm quan theo thang điểm từ <b>0–5</b> (chấp nhận số thập phân). Nhập trực tiếp vào ô tròn của từng mẫu.</p>
+
+    <div class="grid">
+      <table id="survey">
+        <thead>
+          <tr>
+            <th style="text-align:left">Chỉ tiêu</th>
+            <th>M1</th>
+            <th>M2</th>
+            <th>M3</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th>Màu sắc</th>
+            <td data-sample="M1"><div class="score-wrap"><input class="score-input" type="number" min="0" max="5" step="0.1" placeholder="–" aria-label="Màu sắc M1" /></div></td>
+            <td data-sample="M2"><div class="score-wrap"><input class="score-input" type="number" min="0" max="5" step="0.1" placeholder="–" aria-label="Màu sắc M2" /></div></td>
+            <td data-sample="M3"><div class="score-wrap"><input class="score-input" type="number" min="0" max="5" step="0.1" placeholder="–" aria-label="Màu sắc M3" /></div></td>
+          </tr>
+          <tr>
+            <th>Trạng thái sợi (độ nguyên vẹn)</th>
+            <td data-sample="M1"><div class="score-wrap"><input class="score-input" type="number" min="0" max="5" step="0.1" placeholder="–" aria-label="Trạng thái sợi M1" /></div></td>
+            <td data-sample="M2"><div class="score-wrap"><input class="score-input" type="number" min="0" max="5" step="0.1" placeholder="–" aria-label="Trạng thái sợi M2" /></div></td>
+            <td data-sample="M3"><div class="score-wrap"><input class="score-input" type="number" min="0" max="5" step="0.1" placeholder="–" aria-label="Trạng thái sợi M3" /></div></td>
+          </tr>
+          <tr>
+            <th>Mùi</th>
+            <td data-sample="M1"><div class="score-wrap"><input class="score-input" type="number" min="0" max="5" step="0.1" placeholder="–" aria-label="Mùi M1" /></div></td>
+            <td data-sample="M2"><div class="score-wrap"><input class="score-input" type="number" min="0" max="5" step="0.1" placeholder="–" aria-label="Mùi M2" /></div></td>
+            <td data-sample="M3"><div class="score-wrap"><input class="score-input" type="number" min="0" max="5" step="0.1" placeholder="–" aria-label="Mùi M3" /></div></td>
+          </tr>
+          <tr>
+            <th>Kết cấu (độ dai, săn, đàn hồi)</th>
+            <td data-sample="M1"><div class="score-wrap"><input class="score-input" type="number" min="0" max="5" step="0.1" placeholder="–" aria-label="Kết cấu M1" /></div></td>
+            <td data-sample="M2"><div class="score-wrap"><input class="score-input" type="number" min="0" max="5" step="0.1" placeholder="–" aria-label="Kết cấu M2" /></div></td>
+            <td data-sample="M3"><div class="score-wrap"><input class="score-input" type="number" min="0" max="5" step="0.1" placeholder="–" aria-label="Kết cấu M3" /></div></td>
+          </tr>
+          <tr>
+            <th>Vị ngọt</th>
+            <td data-sample="M1"><div class="score-wrap"><input class="score-input" type="number" min="0" max="5" step="0.1" placeholder="–" aria-label="Vị ngọt M1" /></div></td>
+            <td data-sample="M2"><div class="score-wrap"><input class="score-input" type="number" min="0" max="5" step="0.1" placeholder="–" aria-label="Vị ngọt M2" /></div></td>
+            <td data-sample="M3"><div class="score-wrap"><input class="score-input" type="number" min="0" max="5" step="0.1" placeholder="–" aria-label="Vị ngọt M3" /></div></td>
+          </tr>
+          <tr>
+            <th>Đánh giá tổng thể mẫu</th>
+            <td data-sample="M1"><div class="score-wrap"><input class="score-input" type="number" min="0" max="5" step="0.1" placeholder="–" aria-label="Tổng thể M1" /></div></td>
+            <td data-sample="M2"><div class="score-wrap"><input class="score-input" type="number" min="0" max="5" step="0.1" placeholder="–" aria-label="Tổng thể M2" /></div></td>
+            <td data-sample="M3"><div class="score-wrap"><input class="score-input" type="number" min="0" max="5" step="0.1" placeholder="–" aria-label="Tổng thể M3" /></div></td>
+          </tr>
+        </tbody>
+        <tfoot>
+          <tr>
+            <td></td>
+            <td style="text-align:center"><span class="avg-badge" id="avg-M1">TB: –</span></td>
+            <td style="text-align:center"><span class="avg-badge" id="avg-M2">TB: –</span></td>
+            <td style="text-align:center"><span class="avg-badge" id="avg-M3">TB: –</span></td>
+          </tr>
+        </tfoot>
+      </table>
+    </div>
+
+    <div class="bar">
+      <div class="hint">Mẹo: nhập số từ 0–5 (có thể 0.5, 3.7…). Để trống nếu <i>không áp dụng</i>.</div>
+    <div class="bar">
+      <div class="hint">Mẹo: nhập số từ 0–5 (có thể 0.5, 3.7…). Để trống nếu <i>không áp dụng</i>.</div>
+      <div class="right">
+        <button id="btnSubmit" type="button">Gửi kết quả</button>
+        <button id="btnExport" type="button">Xuất CSV</button>
+        <button id="btnClear" type="button">Xoá điểm</button>
+      </div>
+    </div>
+    <div class="error" id="err"></div>
+  </div>
+
+<script>
+(function(){
+  const table = document.getElementById('survey');
+  const inputs = table.querySelectorAll('input.score-input');
+  const err = document.getElementById('err');
+
+  function clamp(v){
+    if(v === '' || v === null || Number.isNaN(Number(v))) return '';
+    let n = Number(v);
+    if(n < 0) n = 0; if(n > 5) n = 5; 
+    // round to 1 decimal place
+    return Math.round(n * 10) / 10;
+  }
+
+  function refreshAverages(){
+    ['M1','M2','M3'].forEach(sample=>{
+      const cells = table.querySelectorAll(`td[data-sample="${sample}"] input`);
+      let sum=0, count=0;
+      cells.forEach(i=>{const v=parseFloat(i.value); if(!Number.isNaN(v)){sum+=v; count++;}});
+      const avg = count? (Math.round((sum/count)*100)/100).toFixed(2) : '–';
+      document.getElementById(`avg-${sample}`).textContent = `TB: ${avg}`;
+    });
+  }
+
+  inputs.forEach(inp=>{
+    inp.addEventListener('input', e=>{
+      const val = e.target.value.trim();
+      const clamped = clamp(val);
+      if(val === '' || clamped === ''){ e.target.dataset.valid = '1'; err.textContent=''; refreshAverages(); return; }
+      if(!/^\d*(\.|\,)?\d*$/.test(val)){
+        err.textContent = 'Chỉ nhập số trong khoảng 0–5';
+        e.target.dataset.valid = '0';
+        return;
+      }
+      if(Number(clamped) != Number(val)){
+        // auto-clamp silently
+        e.target.value = clamped;
+      }
+      if(Number(clamped) < 0 || Number(clamped) > 5){
+        e.target.dataset.valid = '0';
+        err.textContent = 'Giá trị phải trong khoảng 0–5';
+      }else{
+        e.target.dataset.valid = '1';
+        err.textContent = '';
+      }
+      refreshAverages();
+    });
+  });
+
+  // export CSV
+  function exportCSV(){
+    const rows = [];
+    const header = ['Chỉ tiêu','M1','M2','M3'];
+    rows.push(header.join(','));
+    const bodyRows = table.querySelectorAll('tbody tr');
+    bodyRows.forEach(r=>{
+      const label = r.querySelector('th').innerText.replace(/\n/g,' ').trim();
+      const vals = Array.from(r.querySelectorAll('input')).map(i=>i.value||'');
+      rows.push([label,...vals].join(','));
+    });
+    // add averages
+    const avgs = ['TB', ...['M1','M2','M3'].map(s=>document.getElementById(`avg-${s}`).textContent.replace('TB: ',''))];
+    rows.push(avgs.join(','));
+
+    const blob = new Blob(["\uFEFF"+rows.join('\n')], {type:'text/csv;charset=utf-8;'});
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = 'khao_sat_cam_quan.csv';
+    document.body.appendChild(a); a.click(); a.remove();
+  }
+
+  document.getElementById('btnExport').addEventListener('click', exportCSV);
+  document.getElementById('btnClear').addEventListener('click', ()=>{
+    inputs.forEach(i=>i.value='');
+    err.textContent='';
+    refreshAverages();
+  });
+
+  refreshAverages();
+})();
+
+<script>
+// === CẤU HÌNH: Dán URL Apps Script sau khi triển khai Web App ===
+const ENDPOINT = 'PASTE_YOUR_APPS_SCRIPT_URL_HERE';
+
+function collectPayload(){
+  const table = document.getElementById('survey');
+  const rows = table.querySelectorAll('tbody tr');
+  const data = {};
+  rows.forEach(r=>{
+    const label = r.querySelector('th').innerText.replace(/
+/g,' ').trim();
+    const inputs = r.querySelectorAll('input');
+    ['M1','M2','M3'].forEach((sample, idx)=>{
+      const val = inputs[idx].value || '';
+      data[`${label}__${sample}`] = val; // khóa dạng "Màu sắc__M1"
+    });
+  });
+  // Thêm trung bình mỗi mẫu
+  ['M1','M2','M3'].forEach(s=>{
+    const badge = document.getElementById(`avg-${s}`).textContent.replace('TB: ','');
+    data[`Average__${s}`] = badge === '–' ? '' : badge;
+  });
+  // Gợi ý thêm tên người chấm (nếu muốn, có thể tạo input riêng)
+  return data;
+}
+
+async function submitToSheet(){
+  const btn = document.getElementById('btnSubmit');
+  btn.disabled = true; btn.textContent = 'Đang gửi...';
+  try{
+    if(!ENDPOINT || ENDPOINT.includes('PASTE_YOUR_APPS_SCRIPT_URL_HERE')){
+      alert('Bạn chưa cấu hình ENDPOINT. Hãy dán URL Web App của Google Apps Script vào biến ENDPOINT trên đầu script.');
+      btn.disabled=false; btn.textContent='Gửi kết quả';
+      return;
+    }
+    const payload = collectPayload();
+    const res = await fetch(ENDPOINT, {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify(payload)});
+    if(!res.ok){ throw new Error('HTTP '+res.status); }
+    const text = await res.text();
+    alert('Đã gửi! Cảm ơn bạn.');
+    // Khóa form sau khi gửi để tránh gửi trùng (tùy chọn)
+    document.querySelectorAll('input.score-input').forEach(i=> i.disabled = true);
+  }catch(e){
+    alert('Gửi chưa thành công. Vui lòng thử lại hoặc dùng nút Xuất CSV. '+e.message);
+  }finally{
+    btn.disabled=false; btn.textContent='Gửi kết quả';
+  }
+}
+
+document.getElementById('btnSubmit').addEventListener('click', submitToSheet);
+</script>
+</body>
+</html>
